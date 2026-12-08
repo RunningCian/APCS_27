@@ -1,6 +1,6 @@
 /*
- *	Author:
- *  Date:
+ *	Author: Cian Byrne
+ *  Date: 12/06/26
 */
 
 import java.util.*;
@@ -31,9 +31,71 @@ class starter {
 			String choice = sc.nextLine();
 			System.out.println();
 
-			// Your code goes here.
+			if(choice.equals("file")) {
+                System.out.println(textFile);
+            }
 
-			System.out.println("----------");
+            
+			
+			
+			else if(choice.equals("print")) {
+                System.out.println("------------------------------------Printing Forward------------------------------------");
+                printsArray(arr);
+                System.out.println();
+                System.out.println("------------------------------------------------------------------------");
+            } 
+			
+			
+			
+			
+			
+			else if(choice.equals("printback")) {
+                System.out.println("------------------------------------Printing Backward------------------------------------");
+                printsArrayBack(arr);
+                System.out.println();
+                System.out.println("----------------------------------------------------------------------");
+            } 
+			
+			
+			
+			
+			else if(choice.equals("printnum")) {
+                System.out.println("How many words of the text would you like to print? ");
+                int num = sc.nextInt();
+                sc.nextLine();
+				System.out.println("---------------------------------Printing " + num + " Number of Words------------------------------------");
+                printsNumber(arr, num);
+                System.out.println();
+                System.out.println("--------------------------------------------------------------------");
+            }
+
+            
+			
+			else if(choice.equals("change")) {
+                System.out.println("What is the file name of the text? (Ex: joe.txt)");
+                textFile = sc.nextLine();
+                arr = fillArray(textFile);
+            }
+
+            
+			else if(choice.equals("check")) {
+                System.out.println("What word/phrase would you like to check? ");
+                String check = sc.nextLine();
+				int count = checksArray(arr, check);
+				System.out.println("There are " + count + " many '" + check + "' in " + textFile);
+            }
+
+            
+			
+			else if(choice.equals("common")) {
+                System.out.println("The most common word in the text is: " + mostCommon(arr));
+            }
+
+            
+	else {
+    System.out.println("Invalid Input Please Try Again");
+}
+System.out.println("----------");
 		}
 	}
 
@@ -42,7 +104,9 @@ class starter {
 		The printsArray method prints the entire array given.
 	*/
 	public static void printsArray(String[] arr){
-
+		for(int i = 0; i < arr.length; i++) {
+            System.out.print(arr[i] + " ");
+        }
 	}
 
 
@@ -50,8 +114,9 @@ class starter {
 		The printsArrayBack method prints the entire array given in opposite order.
 	*/
 	public static void printsArrayBack(String[] arr){
-
-	}
+		for(int i = arr.length - 1; i >= 0; i--) {
+            System.out.print(arr[i] + " ");
+        }}
 
 
 	/* ---------------------------------------------------------------------------------------
@@ -60,7 +125,14 @@ class starter {
 			This should immediately end the method.
 	*/
 	public static void printsNumber(String[] arr, int num){
+			if(num > arr.length) {
+            System.out.println("That number is too large. Try again.");
+        return;
+        }
 
+        for(int i = 0; i < num; i++) {
+            System.out.print(arr[i] + " ");
+        }
 	}
 
 
@@ -70,8 +142,12 @@ class starter {
 		The count is returned to the call.
 	*/
 	public static int checksArray(String[] arr, String check){
-
-		return 0;	// Dummy value, delete when needed.
+			int count = 0;
+			for(int i = 0; i < arr.length; i++) {
+            if(arr[i].equals(check)) {
+                count = count + 1;
+            }}
+return count;
 	}
 
 
@@ -82,8 +158,23 @@ class starter {
 		Do this one last!
 	*/
 	public static String mostCommon(String[] arr){
+	String common = arr[0];
+    int highest = 0;
 
-		return "";	// Dummy value, delete when needed.
+        for(int i = 0; i < arr.length; i++) {
+            int count = 0;
+
+            for(int ii = 0; ii < arr.length; ii++) {
+                if(arr[i].equals(arr[ii])) {
+                    count++;
+                }
+            }
+
+            if(count > highest) {
+                highest = count;
+                common = arr[i];
+            }
+        } return common;	
 	}
 
 
@@ -96,6 +187,11 @@ class starter {
 		The array length is the number of words in the text file.
 		A precondition is that "String args" must be a valid .txt file stored in the "books" folder.
 	*/
+
+
+
+
+
 	public static String[] fillArray(String arg) throws FileNotFoundException {
 		File text = new File("./books/" + arg);
 		Scanner sc = new Scanner(text);
