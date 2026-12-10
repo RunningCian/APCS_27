@@ -29,7 +29,25 @@ class starter {
 
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
+		int strength1 = 0;
+		int strength2 = 0;
+		int strength3 = 0;
+		int nostrength = 0;
+		for (int c = 0; c < passwords.length; c++) {
+			boolean longenough=passwords[c].length()>=8;
+			boolean hassymbol=passwords[c].contains("!") ||  passwords[c].contains("@") || passwords[c].contains("#") ||  passwords[c].contains("$") || passwords[c].contains("%") || passwords[c].contains("^")  || passwords[c].contains("&") || passwords[c].contains("*");
+			if (longenough&&hassymbol){
+			strength3++;}
+			else if (longenough){
+			strength1++;}
+			else if (hassymbol){
+			strength2++;}
+			else {
+			nostrength++;}	
+		}
+System.out.println("There are " + strength1 + " passwords of strength 1 with 8 or more characters.");
+System.out.println("There are " + strength2 + " passwords of strength 2 with a special symbol.");
+System.out.println("There are " + strength3 + " passwords of strength 3 with both strength 1 and 2.");
+System.out.println("There are " + nostrength + " passwords with no strength.");
+	}}
 
-		
-	}
-}
